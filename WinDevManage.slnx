@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinDevManage.App/WinDevManage.App.csproj" />
+    <Project Path="src/WinDevManage.Core/WinDevManage.Core.csproj" />
+    <Project Path="src/WinDevManage.Helper/WinDevManage.Helper.csproj" />
+    <Project Path="src/WinDevManage.Windows/WinDevManage.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinDevManage.Tests/WinDevManage.Tests.csproj" />
+  </Folder>
+</Solution>
