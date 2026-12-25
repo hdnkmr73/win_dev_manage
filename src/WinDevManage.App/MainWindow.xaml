@@ -1,0 +1,129 @@
+﻿<Window x:Class="WinDevManage.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="デバイス・ドライバー管理" Height="760" Width="1180"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="更新(_R)" Click="OnRefresh"/>
+      <MenuItem Header="詳細調査（昇格）" Click="OnElevatedScan"/>
+      <MenuItem Header="CSV書き出し" Click="OnExportCsv"/>
+      <MenuItem Header="容量の確認" Click="OnCapacity"/>
+    </Menu>
+    <StatusBar DockPanel.Dock="Bottom">
+      <StatusBarItem>
+        <TextBlock x:Name="StatusText" Text="準備中"/>
+      </StatusBarItem>
+    </StatusBar>
+    <Grid Margin="8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <TextBlock x:Name="BannerText" TextWrapping="Wrap" Margin="0,0,0,8"
+                 Text="読み取り機能を先に配布する。変更機能は機器クラスごとの復旧試験通過後に有効。古い登録の件数は速度低下や競合の証拠にならない。"/>
+      <TabControl Grid.Row="1" x:Name="MainTabs">
+        <TabItem Header="機器台帳">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="2*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <DataGrid x:Name="LedgerGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="OnLedgerSelected">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="状態" Binding="{Binding PresenceText}" Width="80"/>
+                <DataGridTextColumn Header="機種" Binding="{Binding Model}" Width="*"/>
+                <DataGridTextColumn Header="機能数" Binding="{Binding FunctionCount}" Width="60"/>
+                <DataGridTextColumn Header="初回観測" Binding="{Binding FirstObservedText}" Width="130"/>
+                <DataGridTextColumn Header="最終観測" Binding="{Binding LastObservedText}" Width="150"/>
+                <DataGridTextColumn Header="用途" Binding="{Binding PurposeText}" Width="120"/>
+                <DataGridTextColumn Header="保護" Binding="{Binding ProtectionText}" Width="60"/>
+              </DataGrid.Columns>
+            </DataGrid>
+            <ScrollViewer Grid.Column="1" Margin="8,0,0,0">
+              <StackPanel>
+                <TextBlock FontWeight="Bold" Text="詳細"/>
+                <TextBlock x:Name="DetailText" TextWrapping="Wrap" Margin="0,6,0,8"/>
+                <TextBlock Text="用途タグ"/>
+                <DockPanel Margin="0,4,0,8">
+                  <Button DockPanel.Dock="Right" Content="追加" Click="OnAddTag" Margin="6,0,0,0"/>
+                  <TextBox x:Name="TagBox"/>
+                </DockPanel>
+                <Button Content="研究用・保護を切替" Click="OnToggleProtect" Margin="0,0,0,6"/>
+                <Button Content="廃棄済みにする" Click="OnMarkDiscarded" Margin="0,0,0,6"/>
+                <Button Content="今後使用しない" Click="OnMarkUnused" Margin="0,0,0,6"/>
+                <Button Content="同一機と確認する" Click="OnConfirmIdentity"/>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </TabItem>
+        <TabItem Header="問題">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="180"/>
+            </Grid.RowDefinitions>
+            <DataGrid x:Name="ProblemGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="OnProblemSelected">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="接続" Binding="{Binding Present}" Width="60"/>
+                <DataGridTextColumn Header="機器" Binding="{Binding DisplayName}" Width="*"/>
+                <DataGridTextColumn Header="表示" Binding="{Binding ProblemText}" Width="220"/>
+                <DataGridTextColumn Header="初めに確認すること" Binding="{Binding FirstCheck}" Width="2*"/>
+              </DataGrid.Columns>
+            </DataGrid>
+            <TextBox Grid.Row="1" x:Name="TimelineBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"/>
+          </Grid>
+        </TabItem>
+        <TabItem Header="整理候補">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DataGrid x:Name="CleanupGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="OnCleanupSelected">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="機器" Binding="{Binding DisplayName}" Width="*"/>
+                <DataGridTextColumn Header="判定" Binding="{Binding ReadinessText}" Width="180"/>
+                <DataGridTextColumn Header="根拠" Binding="{Binding Evidence}" Width="2*"/>
+                <DataGridTextColumn Header="保護" Binding="{Binding Protected}" Width="60"/>
+              </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="1" Margin="0,8,0,0">
+              <TextBlock x:Name="CleanupDetail" TextWrapping="Wrap" Margin="0,0,0,8"/>
+              <WrapPanel>
+                <Button Content="登録解除を審査" Click="OnReviewRemove" Margin="0,0,8,0"/>
+                <Button Content="パッケージを退避" Click="OnExportPackage" Margin="0,0,8,0"/>
+                <Button Content="パッケージ削除を審査" Click="OnReviewDelete"/>
+              </WrapPanel>
+            </StackPanel>
+          </Grid>
+        </TabItem>
+        <TabItem Header="復旧履歴">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DataGrid x:Name="HistoryGrid" AutoGenerateColumns="False" IsReadOnly="True">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="時刻" Binding="{Binding ApprovedUtc}" Width="180"/>
+                <DataGridTextColumn Header="操作" Binding="{Binding Kind}" Width="140"/>
+                <DataGridTextColumn Header="対象" Binding="{Binding Target}" Width="*"/>
+                <DataGridTextColumn Header="状態" Binding="{Binding Status}" Width="120"/>
+                <DataGridTextColumn Header="理由" Binding="{Binding Reason}" Width="2*"/>
+              </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="1" Margin="0,8,0,0">
+              <WrapPanel>
+                <Button Content="退避から再登録" Click="OnRestore" Margin="0,0,8,0"/>
+                <Button Content="再検出" Click="OnRediscover" Margin="0,0,8,0"/>
+              </WrapPanel>
+              <TextBox x:Name="DeviceCheckBox" Margin="0,8,0,0" Height="48" TextWrapping="Wrap" AcceptsReturn="True"/>
+              <Button Content="機器固有の動作確認を記録" Click="OnRecordCheck" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Grid>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>
