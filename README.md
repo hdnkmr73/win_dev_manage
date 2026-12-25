@@ -25,7 +25,15 @@ Windows 11 Pro x64 向けのデスクトップアプリ。過去に接続した�
 
 ## ビルドとインストーラー
 
-Linux または Windows で .NET 10 SDK が必要。インストーラー生成には NSIS (`makensis`) を使う。
+.NET 10 SDK が必要。インストーラー生成には NSIS (`makensis`) を使う。
+
+Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\packaging\build-installer.ps1
+```
+
+Linux:
 
 ```bash
 ./packaging/build-installer.sh
@@ -33,7 +41,7 @@ Linux または Windows で .NET 10 SDK が必要。インストーラー生成�
 
 生成物: `dist/WinDevManage-Setup-x64.exe`
 
-このスクリプトは単体テスト、win-x64 自己完結発行、開発用の自己署名、NSIS パッケージを順に行う。開発用署名は公開されたコード署名ではない。
+Windows での開き方、実行、発行、既知の制限は `docs/windows-work-procedure.md` を見る。実装した範囲は `docs/system-specification.md` を見る。開発用署名は公開されたコード署名ではない。Visual Studio では `WinDevManage.sln` を開く。
 
 ## データ位置
 
