@@ -26,7 +26,7 @@
 
 - Git。zip にはソース一式が入っているので、続きの作業だけなら必須ではない
 
-この zip の `app` フォルダーと、同じ media フォルダーのセットアップは自己完結型なので、動かして画面を見るだけなら SDK は不要。
+この zip の `app` フォルダーとセットアップは自己完結型なので、動かして画面を見るだけなら SDK は不要。
 
 ## 2. zip の中身
 
@@ -35,14 +35,14 @@
 ```
 WinDevManage-Windows/
   README-FIRST.txt
-  installer-README.txt    セットアップ本体の置き場所
-  source/                 ソースとプロジェクト
-  app/                    発行済みアプリ（自己完結）
-  spec/                   原文の実装仕様書
-  docs/                   システム仕様と本手順
+  WinDevManage-Setup-x64.exe   セットアップ本体
+  source/                      ソースとプロジェクト
+  app/                         発行済みアプリ（自己完結）
+  spec/                        原文の実装仕様書
+  docs/                        システム仕様と本手順
 ```
 
-セットアップ本体 `WinDevManage-Setup-x64.exe` は、この zip と同じ media フォルダーに別ファイルとして置いてある。zip と一緒にコピーする。
+セットアップ本体は zip の中に入っている。展開したフォルダーの `WinDevManage-Setup-x64.exe` を使う。
 
 `source/` には `bin/`、`obj/`、開発用の秘密鍵は入れていない。復元は Windows 上で行う。
 
@@ -66,7 +66,7 @@ Windows がダウンロード由来としてブロックすることがある。
 
 同じ内容をセットアップから入れる場合:
 
-1. zip と同じ場所にある `WinDevManage-Setup-x64.exe` を管理者として実行する
+1. 展開したフォルダーの `WinDevManage-Setup-x64.exe` を管理者として実行する
 2. インストール先の既定は `C:\Program Files\WinDevManage`
 3. スタートメニューまたはデスクトップの「デバイス・ドライバー管理」から起動する
 
