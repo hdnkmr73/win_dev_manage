@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationTitle>デバイス・ドライバー管理</ApplicationTitle>
+    <AssemblyName>WinDevManage</AssemblyName>
+    <RootNamespace>WinDevManage.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WinDevManage.Core\WinDevManage.Core.csproj" />
+    <ProjectReference Include="..\WinDevManage.Windows\WinDevManage.Windows.csproj" />
+    <PackageReference Include="Microsoft.Win32.SystemEvents" Version="10.0.0" />
+  </ItemGroup>
+</Project>

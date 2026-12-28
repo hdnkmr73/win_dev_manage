@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+artifacts/
+*.user
+*.suo
+.vs/
+*.nupkg
+TestResults/
+packaging/certs/*.pfx
+packaging/certs/*.key
+packaging/certs/*.pem
+!packaging/certs/.gitkeep
